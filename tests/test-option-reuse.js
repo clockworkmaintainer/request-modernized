@@ -25,7 +25,7 @@ tape('setup', function (t) {
 
 tape('options object is not mutated', function (t) {
   var url = s.url
-  var options = { url: url }
+  var options = { url }
 
   request.head(options, function (err, resp, body) {
     t.equal(err, null)

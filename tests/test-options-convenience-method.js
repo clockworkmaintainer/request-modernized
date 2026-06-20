@@ -14,7 +14,7 @@ tape('setup', function (t) {
     s.on('/options', function (req, res) {
       res.writeHead(200, {
         'x-original-method': req.method,
-        'allow': 'OPTIONS, GET, HEAD'
+        allow: 'OPTIONS, GET, HEAD'
       })
 
       res.end()

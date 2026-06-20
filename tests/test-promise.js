@@ -19,7 +19,7 @@ tape('setup', function (t) {
 
 tape('promisify convenience method', function (t) {
   var get = request.get
-  var p = Promise.promisify(get, {multiArgs: true})
+  var p = Promise.promisify(get, { multiArgs: true })
   p(s.url)
     .then(function (results) {
       var res = results[0]
@@ -29,7 +29,7 @@ tape('promisify convenience method', function (t) {
 })
 
 tape('promisify request function', function (t) {
-  var p = Promise.promisify(request, {multiArgs: true})
+  var p = Promise.promisify(request, { multiArgs: true })
   p(s.url)
     .spread(function (res, body) {
       t.equal(res.statusCode, 200)
@@ -38,7 +38,7 @@ tape('promisify request function', function (t) {
 })
 
 tape('promisify all methods', function (t) {
-  Promise.promisifyAll(request, {multiArgs: true})
+  Promise.promisifyAll(request, { multiArgs: true })
   request.getAsync(s.url)
     .spread(function (res, body) {
       t.equal(res.statusCode, 200)

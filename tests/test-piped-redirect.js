@@ -10,7 +10,7 @@ var port2
 var s1 = http.createServer(function (req, resp) {
   if (req.url === '/original') {
     resp.writeHeader(302, {
-      'location': '/redirected'
+      location: '/redirected'
     })
     resp.end()
   } else if (req.url === '/redirected') {

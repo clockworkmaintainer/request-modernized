@@ -47,7 +47,7 @@ tape('setup', function (t) {
       res.end('plain')
     })
     plainServer.on('/to_https', function (req, res) {
-      res.writeHead(301, { 'location': 'https://localhost:' + httpsServer.port + '/https' })
+      res.writeHead(301, { location: 'https://localhost:' + httpsServer.port + '/https' })
       res.end()
     })
 
@@ -57,7 +57,7 @@ tape('setup', function (t) {
         res.end('https')
       })
       httpsServer.on('/to_plain', function (req, res) {
-        res.writeHead(302, { 'location': 'http://localhost:' + plainServer.port + '/plain' })
+        res.writeHead(302, { location: 'http://localhost:' + plainServer.port + '/plain' })
         res.end()
       })
 
@@ -70,7 +70,7 @@ function runTests (name, httpModules) {
   tape(name, function (t) {
     var toHttps = 'http://localhost:' + plainServer.port + '/to_https'
     var toPlain = 'https://localhost:' + httpsServer.port + '/to_plain'
-    var options = { httpModules: httpModules, strictSSL: false }
+    var options = { httpModules, strictSSL: false }
     var modulesTest = httpModules || {}
 
     clearFauxRequests()

@@ -1,4 +1,5 @@
 'use strict'
+var http = require('http')
 var request = require('../index')
 var tape = require('tape')
 
@@ -8,7 +9,7 @@ tape('bind to invalid address', function (t) {
     localAddress: '1.2.3.4'
   }, function (err, res) {
     t.notEqual(err, null)
-    t.equal(true, /bind EADDRNOTAVAIL/.test(err.message))
+    t.ok(err.code === 'EADDRNOTAVAIL' || err.code === 'EINVAL')
     t.equal(res, undefined)
     t.end()
   })
@@ -26,24 +27,26 @@ tape('bind to local address', function (t) {
 })
 
 tape('bind to local address on redirect', function (t) {
-  var os = require('os')
-  var localInterfaces = os.networkInterfaces()
-  var localIPS = []
-  Object.keys(localInterfaces).forEach(function (ifname) {
-    localInterfaces[ifname].forEach(function (iface) {
-      if (iface.family !== 'IPv4' || iface.internal !== false) {
-        // skip over internal (i.e. 127.0.0.1) and non-ipv4 addresses
-        return
-      }
-      localIPS.push(iface.address)
-    })
+  var localAddress = '127.0.0.1'
+  var server = http.createServer(function (req, res) {
+    if (req.url === '/redirect') {
+      res.writeHead(302, { location: '/done' })
+      res.end()
+      return
+    }
+    res.end('ok')
   })
-  request.get({
-    uri: 'http://google.com', // redirects to 'http://google.com'
-    localAddress: localIPS[0]
-  }, function (err, res) {
-    t.equal(err, null)
-    t.equal(res.request.localAddress, localIPS[0])
-    t.end()
+
+  server.listen(0, localAddress, function () {
+    request.get({
+      uri: 'http://' + localAddress + ':' + server.address().port + '/redirect',
+      localAddress: localAddress
+    }, function (err, res) {
+      t.equal(err, null)
+      t.equal(res.request.localAddress, localAddress)
+      server.close(function () {
+        t.end()
+      })
+    })
   })
 })

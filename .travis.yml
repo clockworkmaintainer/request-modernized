@@ -2,15 +2,13 @@
 language: node_js
 
 node_js:
-  - node
-  - 10
-  - 8
-  - 6
+  - 22
+  - 20
+  - 18
+  - 16
 
 after_script:
   - npm run test-cov
-  - codecov
-  - cat ./coverage/lcov.info | coveralls
 
 webhooks:
   urls: https://webhooks.gitter.im/e/237280ed4796c19cc626

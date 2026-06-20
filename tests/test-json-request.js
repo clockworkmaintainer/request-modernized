@@ -96,16 +96,16 @@ testJSONValueReplacer('jsonReplacer', -48269.592, function (k, v) {
   return v * -1
 }, 48269.592)
 testJSONValueReplacer('jsonReplacerInvalid', -48269.592, 'invalid replacer', -48269.592)
-testJSONValueReplacer('jsonReplacerObject', {foo: 'bar'}, function (k, v) {
+testJSONValueReplacer('jsonReplacerObject', { foo: 'bar' }, function (k, v) {
   return v.toUpperCase ? v.toUpperCase() : v
-}, {foo: 'BAR'})
+}, { foo: 'BAR' })
 
 tape('missing body', function (t) {
   s.on('/missing-body', function (req, res) {
     t.equal(req.headers['content-type'], undefined)
     res.end()
   })
-  request({url: s.url + '/missing-body', json: true}, function () {
+  request({ url: s.url + '/missing-body', json: true }, function () {
     t.end()
   })
 })

@@ -1,28 +1,23 @@
-# Deprecated!
+# request-modernized
 
-As of Feb 11th 2020, request is fully deprecated. No new changes are expected to land. In fact, none have landed for some time.
+`request-modernized` is a maintained CommonJS fork of `request` for Node.js 16 and newer. It preserves the callback, stream, cookie jar, redirect, proxy, auth, form, HAR, AWS, OAuth, Hawk, and HTTP Signature APIs used by existing `request` projects while replacing deprecated runtime dependencies.
 
-For more information about why request is deprecated and possible alternatives refer to
-[this issue](https://github.com/request/request/issues/3142).
+Most applications migrate by changing the dependency and import name:
+
+```js
+const request = require('request-modernized')
+```
+
+This package does not add Promise behavior. Projects using `request-promise` should use a small wrapper around `request-modernized` or a separate compatibility package.
 
 # Request - Simplified HTTP client
-
-[![npm package](https://nodei.co/npm/request.png?downloads=true&downloadRank=true&stars=true)](https://nodei.co/npm/request/)
-
-[![Build status](https://img.shields.io/travis/request/request/master.svg?style=flat-square)](https://travis-ci.org/request/request)
-[![Coverage](https://img.shields.io/codecov/c/github/request/request.svg?style=flat-square)](https://codecov.io/github/request/request?branch=master)
-[![Coverage](https://img.shields.io/coveralls/request/request.svg?style=flat-square)](https://coveralls.io/r/request/request)
-[![Dependency Status](https://img.shields.io/david/request/request.svg?style=flat-square)](https://david-dm.org/request/request)
-[![Known Vulnerabilities](https://snyk.io/test/npm/request/badge.svg?style=flat-square)](https://snyk.io/test/npm/request)
-[![Gitter](https://img.shields.io/badge/gitter-join_chat-blue.svg?style=flat-square)](https://gitter.im/request/request?utm_source=badge)
-
 
 ## Super simple to use
 
 Request is designed to be the simplest way possible to make http calls. It supports HTTPS and follows redirects by default.
 
 ```js
-const request = require('request');
+const request = require('request-modernized');
 request('http://www.google.com', function (error, response, body) {
   console.error('error:', error); // Print the error if one occurred
   console.log('statusCode:', response && response.statusCode); // Print the response status code if a response was received
@@ -355,7 +350,7 @@ of stars and forks for the request repository. This requires a
 custom `User-Agent` header as well as https.
 
 ```js
-const request = require('request');
+const request = require('request-modernized');
 
 const options = {
   url: 'https://api.github.com/repos/request/request',
@@ -618,7 +613,7 @@ const fs = require('fs')
     , certFile = path.resolve(__dirname, 'ssl/client.crt')
     , keyFile = path.resolve(__dirname, 'ssl/client.key')
     , caFile = path.resolve(__dirname, 'ssl/ca.cert.pem')
-    , request = require('request');
+    , request = require('request-modernized');
 
 const options = {
     url: 'https://api.some-server.com/',
@@ -641,7 +636,7 @@ const fs = require('fs')
     , path = require('path')
     , certFile = path.resolve(__dirname, 'ssl/client.crt')
     , keyFile = path.resolve(__dirname, 'ssl/client.key')
-    , request = require('request');
+    , request = require('request-modernized');
 
 const options = {
     url: 'https://api.some-server.com/',
@@ -714,7 +709,7 @@ The `options.har` property will override the values: `url`, `method`, `qs`, `hea
 A validation step will check if the HAR Request format matches the latest spec (v1.2) and will skip parsing if not matching.
 
 ```js
-  const request = require('request')
+  const request = require('request-modernized')
   request({
     // will be ignored
     method: 'GET',
@@ -821,7 +816,7 @@ The first argument can be either a `url` or an `options` object. The only requir
 - `agent` - `http(s).Agent` instance to use
 - `agentClass` - alternatively specify your agent's class name
 - `agentOptions` - and pass its options. **Note:** for HTTPS see [tls API doc for TLS/SSL options](http://nodejs.org/api/tls.html#tls_tls_connect_options_callback) and the [documentation above](#using-optionsagentoptions).
-- `forever` - set to `true` to use the [forever-agent](https://github.com/request/forever-agent) **Note:** Defaults to `http(s).Agent({keepAlive:true})` in node 0.12+
+- `forever` - set to `true` to use a native `http(s).Agent({keepAlive:true})`.
 - `pool` - an object describing which agents to use for the request. If this option is omitted the request will use the global agent (as long as your options allow for it). Otherwise, request will search the pool for your custom agent. If no custom agent is found, a new agent will be created and added to the pool. **Note:** `pool` is used only when the `agent` option is not specified.
   - A `maxSockets` property can also be provided on the `pool` object to set the max number of sockets for all agents created (ex: `pool: {maxSockets: Infinity}`).
   - Note that if you are sending multiple requests in a loop and creating
@@ -967,7 +962,7 @@ There are at least three ways to debug the operation of `request`:
 1. Launch the node process like `NODE_DEBUG=request node script.js`
    (`lib,request,otherlib` works too).
 
-2. Set `require('request').debug = true` at any time (this does the same thing
+2. Set `require('request-modernized').debug = true` at any time (this does the same thing
    as #1).
 
 3. Use the [request-debug module](https://github.com/request/request-debug) to
@@ -1011,7 +1006,7 @@ request.get('http://10.255.255.1', {timeout: 1500}, function(err) {
 ## Examples:
 
 ```js
-  const request = require('request')
+  const request = require('request-modernized')
     , rand = Math.floor(Math.random()*100000000).toString()
     ;
   request(
@@ -1042,7 +1037,7 @@ while the response object is unmodified and will contain compressed data if
 the server sent a compressed response.
 
 ```js
-  const request = require('request')
+  const request = require('request-modernized')
   request(
     { method: 'GET'
     , uri: 'http://www.google.com'

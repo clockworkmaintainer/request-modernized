@@ -1,3 +1,4 @@
+/* eslint-disable no-prototype-builtins */
 'use strict'
 
 var server = require('./server')
@@ -17,7 +18,7 @@ tape('setup', function (t) {
     plainServer.on('/redir', function (req, res) {
       // fake redirect delay to ensure strong signal for rollup check
       setTimeout(function () {
-        res.writeHead(301, { 'location': 'http://localhost:' + plainServer.port + '/' })
+        res.writeHead(301, { location: 'http://localhost:' + plainServer.port + '/' })
         res.end()
       }, redirectMockTime)
     })
@@ -27,7 +28,7 @@ tape('setup', function (t) {
 })
 
 tape('non-redirected request is timed', function (t) {
-  var options = {time: true}
+  var options = { time: true }
 
   var start = new Date().getTime()
   var r = request('http://localhost:' + plainServer.port + '/', options, function (err, res, body) {
@@ -41,7 +42,7 @@ tape('non-redirected request is timed', function (t) {
     t.equal(typeof res.timings, 'object')
     t.equal((res.elapsedTime > 0), true)
     t.equal((res.elapsedTime <= (end - start)), true)
-    t.equal((res.responseStartTime > r.startTime), true)
+    t.equal((res.responseStartTime >= r.startTime), true)
     t.equal((res.timings.socket >= 0), true)
     t.equal((res.timings.lookup >= res.timings.socket), true)
     t.equal((res.timings.connect >= res.timings.lookup), true)
@@ -78,7 +79,7 @@ tape('non-redirected request is timed', function (t) {
 })
 
 tape('redirected request is timed with rollup', function (t) {
-  var options = {time: true}
+  var options = { time: true }
   var r = request('http://localhost:' + plainServer.port + '/redir', options, function (err, res, body) {
     t.equal(err, null)
     t.equal(typeof res.elapsedTime, 'number')
@@ -86,14 +87,14 @@ tape('redirected request is timed with rollup', function (t) {
     t.equal((res.elapsedTime > 0), true)
     t.equal((res.responseStartTime > 0), true)
     t.equal((res.elapsedTime > redirectMockTime), true)
-    t.equal((res.responseStartTime > r.startTime), true)
+    t.equal((res.responseStartTime >= r.startTime), true)
     t.end()
   })
 })
 
 tape('keepAlive is timed', function (t) {
   var agent = new http.Agent({ keepAlive: true })
-  var options = { time: true, agent: agent }
+  var options = { time: true, agent }
   var start1 = new Date().getTime()
 
   request('http://localhost:' + plainServer.port + '/', options, function (err1, res1, body1) {

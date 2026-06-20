@@ -1,3 +1,4 @@
+/* eslint-disable n/no-deprecated-api */
 'use strict'
 
 var request = require('../index')

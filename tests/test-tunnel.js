@@ -1,3 +1,4 @@
+/* eslint-disable n/no-deprecated-api */
 'use strict'
 
 var server = require('./server')
@@ -50,6 +51,19 @@ function event () {
   events.push(util.format.apply(null, arguments))
 }
 
+function ignoreEndedPipeError (socket) {
+  if (!socket || socket._requestModernizedIgnoreEndedPipeError) {
+    return
+  }
+
+  socket._requestModernizedIgnoreEndedPipeError = true
+  socket.on('error', function (err) {
+    if (err.code !== 'EPIPE' && err.code !== 'ERR_STREAM_WRITE_AFTER_END') {
+      throw err
+    }
+  })
+}
+
 function setListeners (server, type) {
   server.on('/', function (req, res) {
     event('%s response', type)
@@ -66,6 +80,8 @@ function setListeners (server, type) {
         dest += '->' + match[1]
       }
       event('%s proxy to %s', type, dest)
+      ignoreEndedPipeError(req.socket)
+      ignoreEndedPipeError(res.socket)
       request(req.url, { followRedirect: false }).pipe(res)
     }
   })
@@ -90,6 +106,8 @@ function setListeners (server, type) {
     var u = url.parse(req.url)
     var server = net.connect(u.host, u.port, function () {
       event('%s connect to %s', type, req.url)
+      ignoreEndedPipeError(client)
+      ignoreEndedPipeError(server)
       client.write('HTTP/1.1 200 Connection established\r\n\r\n')
       client.pipe(server)
       server.write(head)
@@ -102,8 +120,8 @@ setListeners(s, 'http')
 setListeners(ss, 'https')
 setListeners(ss2, 'https')
 
-// monkey-patch since you can't set a custom certificate authority for the
-// proxy in tunnel-agent (this is necessary for "* over https" tests)
+// monkey-patch the custom certificate authority for the proxy
+// (this is necessary for "* over https" tests)
 var customCaCount = 0
 var httpsRequestOld = https.request
 https.request = function (options) {

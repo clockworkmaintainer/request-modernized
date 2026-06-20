@@ -28,7 +28,7 @@ var s = server.createServer()
 // Request that waits for 200ms
 s.on('/timeout', function (req, res) {
   setTimeout(function () {
-    res.writeHead(200, {'content-type': 'text/plain'})
+    res.writeHead(200, { 'content-type': 'text/plain' })
     res.write('waited')
     res.end()
   }, 200)
@@ -219,7 +219,7 @@ tape('request timeout with keep-alive connection', function (t) {
   var agent = new Agent({ keepAlive: true })
   var firstReq = {
     url: s.url + '/timeout',
-    agent: agent
+    agent
   }
   request(firstReq, function (err) {
     // We should now still have a socket open. For the second request we should
@@ -228,7 +228,7 @@ tape('request timeout with keep-alive connection', function (t) {
     var shouldReqTimeout = {
       url: s.url + '/timeout',
       timeout: 100,
-      agent: agent
+      agent
     }
     request(shouldReqTimeout, function (err) {
       checkErrCode(t, err)
@@ -245,7 +245,7 @@ tape('request timeout with keep-alive connection', function (t) {
 })
 
 tape('calling abort clears the timeout', function (t) {
-  const req = request({ url: s.url + '/timeout', timeout: 2500 })
+  var req = request({ url: s.url + '/timeout', timeout: 2500 })
   setTimeout(function () {
     req.abort()
     t.equal(req.timeoutTimer, null)

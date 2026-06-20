@@ -1,3 +1,4 @@
+/* eslint-disable n/no-deprecated-api, no-prototype-builtins, n/handle-callback-err */
 'use strict'
 
 var http = require('http')
@@ -6,12 +7,13 @@ var url = require('url')
 var util = require('util')
 var stream = require('stream')
 var zlib = require('zlib')
-var aws2 = require('aws-sign2')
+var perfHooks = require('perf_hooks')
+var performance = perfHooks && perfHooks.performance
+var aws2 = require('./lib/aws-sign2')
 var aws4 = require('aws4')
 var httpSignature = require('http-signature')
 var mime = require('mime-types')
 var caseless = require('caseless')
-var ForeverAgent = require('forever-agent')
 var FormData = require('form-data')
 var extend = require('extend')
 var isstream = require('isstream')
@@ -27,15 +29,15 @@ var hawk = require('./lib/hawk')
 var Multipart = require('./lib/multipart').Multipart
 var Redirect = require('./lib/redirect').Redirect
 var Tunnel = require('./lib/tunnel').Tunnel
-var now = require('performance-now')
-var Buffer = require('safe-buffer').Buffer
+var now = performance && performance.now
+  ? performance.now.bind(performance)
+  : function () { return Date.now() }
 
 var safeStringify = helpers.safeStringify
 var isReadStream = helpers.isReadStream
 var toBase64 = helpers.toBase64
 var defer = helpers.defer
 var copy = helpers.copy
-var version = helpers.version
 var globalCookieJar = cookies.jar()
 
 var globalPool = {}
@@ -320,6 +322,9 @@ Request.prototype.init = function (options) {
     var formData = options.formData
     var requestForm = self.form()
     var appendFormValue = function (key, value) {
+      if (value === null) {
+        throw new TypeError('Cannot append null formData value')
+      }
       if (value && value.hasOwnProperty('value') && value.hasOwnProperty('options')) {
         requestForm.append(key, value.value, value.options)
       } else {
@@ -375,10 +380,15 @@ Request.prototype.init = function (options) {
       options.auth.pass = options.auth.password
     }
 
+    var sendImmediately = options.auth.sendImmediately
+    if (options.formData && sendImmediately === false) {
+      sendImmediately = true
+    }
+
     self.auth(
       options.auth.user,
       options.auth.pass,
-      options.auth.sendImmediately,
+      sendImmediately,
       options.auth.bearer
     )
   }
@@ -449,7 +459,7 @@ Request.prototype.init = function (options) {
   }
 
   var protocol = self.proxy && !self.tunnel ? self.proxy.protocol : self.uri.protocol
-  var defaultModules = {'http:': http, 'https:': https}
+  var defaultModules = { 'http:': http, 'https:': https }
   var httpModules = self.httpModules || {}
 
   self.httpModule = httpModules[protocol] || defaultModules[protocol]
@@ -470,15 +480,9 @@ Request.prototype.init = function (options) {
     if (options.agentClass) {
       self.agentClass = options.agentClass
     } else if (options.forever) {
-      var v = version()
-      // use ForeverAgent in node 0.10- only
-      if (v.major === 0 && v.minor <= 10) {
-        self.agentClass = protocol === 'http:' ? ForeverAgent : ForeverAgent.SSL
-      } else {
-        self.agentClass = self.httpModule.Agent
-        self.agentOptions = self.agentOptions || {}
-        self.agentOptions.keepAlive = true
-      }
+      self.agentClass = self.httpModule.Agent
+      self.agentOptions = self.agentOptions || {}
+      self.agentOptions.keepAlive = true
     } else {
       self.agentClass = self.httpModule.Agent
     }
@@ -966,7 +970,7 @@ Request.prototype.onRequestResponse = function (response) {
   var addCookie = function (cookie) {
     // set the cookie if it's domain in the href's domain.
     try {
-      targetCookieJar.setCookie(cookie, self.uri.href, {ignoreError: true})
+      targetCookieJar.setCookie(cookie, self.uri.href, { ignoreError: true })
     } catch (e) {
       self.emit('error', e)
     }
@@ -1380,7 +1384,7 @@ Request.prototype.aws = function (opts, now) {
       key: opts.key,
       secret: opts.secret,
       verb: self.method.toUpperCase(),
-      date: date,
+      date,
       contentType: self.getHeader('content-type') || '',
       md5: self.getHeader('content-md5') || '',
       amazonHeaders: aws2.canonicalizeHeaders(self.headers)

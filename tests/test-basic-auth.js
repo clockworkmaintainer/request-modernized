@@ -58,12 +58,12 @@ tape('setup', function (t) {
 
 tape('sendImmediately - false', function (t) {
   var r = request({
-    'method': 'GET',
-    'uri': basicServer.url + '/test/',
-    'auth': {
-      'user': 'user',
-      'pass': 'pass',
-      'sendImmediately': false
+    method: 'GET',
+    uri: basicServer.url + '/test/',
+    auth: {
+      user: 'user',
+      pass: 'pass',
+      sendImmediately: false
     }
   }, function (error, res, body) {
     t.error(error)
@@ -77,11 +77,11 @@ tape('sendImmediately - false', function (t) {
 tape('sendImmediately - true', function (t) {
   // If we don't set sendImmediately = false, request will send basic auth
   var r = request({
-    'method': 'GET',
-    'uri': basicServer.url + '/test2/',
-    'auth': {
-      'user': 'user',
-      'pass': 'pass'
+    method: 'GET',
+    uri: basicServer.url + '/test2/',
+    auth: {
+      user: 'user',
+      pass: 'pass'
     }
   }, function (error, res, body) {
     t.error(error)
@@ -94,8 +94,8 @@ tape('sendImmediately - true', function (t) {
 
 tape('credentials in url', function (t) {
   var r = request({
-    'method': 'GET',
-    'uri': basicServer.url.replace(/:\/\//, '$&user:pass@') + '/test2/'
+    method: 'GET',
+    uri: basicServer.url.replace(/:\/\//, '$&user:pass@') + '/test2/'
   }, function (error, res, body) {
     t.error(error)
     t.equal(r._auth.user, 'user')
@@ -107,13 +107,13 @@ tape('credentials in url', function (t) {
 
 tape('POST request', function (t) {
   var r = request({
-    'method': 'POST',
-    'form': { 'key': 'value' },
-    'uri': basicServer.url + '/post/',
-    'auth': {
-      'user': 'user',
-      'pass': 'pass',
-      'sendImmediately': false
+    method: 'POST',
+    form: { key: 'value' },
+    uri: basicServer.url + '/post/',
+    auth: {
+      user: 'user',
+      pass: 'pass',
+      sendImmediately: false
     }
   }, function (error, res, body) {
     t.error(error)
@@ -127,12 +127,12 @@ tape('POST request', function (t) {
 tape('user - empty string', function (t) {
   t.doesNotThrow(function () {
     var r = request({
-      'method': 'GET',
-      'uri': basicServer.url + '/allow_empty_user/',
-      'auth': {
-        'user': '',
-        'pass': 'pass',
-        'sendImmediately': false
+      method: 'GET',
+      uri: basicServer.url + '/allow_empty_user/',
+      auth: {
+        user: '',
+        pass: 'pass',
+        sendImmediately: false
       }
     }, function (error, res, body) {
       t.error(error)
@@ -147,12 +147,12 @@ tape('user - empty string', function (t) {
 tape('pass - undefined', function (t) {
   t.doesNotThrow(function () {
     var r = request({
-      'method': 'GET',
-      'uri': basicServer.url + '/allow_undefined_password/',
-      'auth': {
-        'user': 'user',
-        'pass': undefined,
-        'sendImmediately': false
+      method: 'GET',
+      uri: basicServer.url + '/allow_undefined_password/',
+      auth: {
+        user: 'user',
+        pass: undefined,
+        sendImmediately: false
       }
     }, function (error, res, body) {
       t.error(error)
@@ -167,12 +167,12 @@ tape('pass - undefined', function (t) {
 tape('pass - utf8', function (t) {
   t.doesNotThrow(function () {
     var r = request({
-      'method': 'GET',
-      'uri': basicServer.url + '/allow_undefined_password/',
-      'auth': {
-        'user': 'user',
-        'pass': 'pâss',
-        'sendImmediately': false
+      method: 'GET',
+      uri: basicServer.url + '/allow_undefined_password/',
+      auth: {
+        user: 'user',
+        pass: 'pâss',
+        sendImmediately: false
       }
     }, function (error, res, body) {
       t.error(error)

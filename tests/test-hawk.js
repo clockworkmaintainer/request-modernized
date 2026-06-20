@@ -159,7 +159,7 @@ function authenticate (req) {
   headerParts[2].replace(/(\w+)="([^"\\]*)"\s*(?:,\s*|$)/g, function ($0, $1, $2) { attributes[$1] = $2 })
   var hostParts = req.headers.host.split(':')
 
-  const artifacts = {
+  var artifacts = {
     method: req.method,
     host: hostParts[0],
     port: (hostParts[1] ? hostParts[1] : (req.connection && req.connection.encrypted ? 443 : 80)),
@@ -181,7 +181,7 @@ function authenticate (req) {
     user: 'Steve'
   }
 
-  const mac = hawk.calculateMac(credentials, artifacts)
+  var mac = hawk.calculateMac(credentials, artifacts)
   assert.equal(mac, attributes.mac)
   return 'OK'
 }

@@ -28,9 +28,9 @@ function initParams (uri, options, callback) {
 
   var params = {}
   if (options !== null && typeof options === 'object') {
-    extend(params, options, {uri: uri})
+    extend(params, options, { uri })
   } else if (typeof uri === 'string') {
-    extend(params, {uri: uri})
+    extend(params, { uri })
   } else {
     extend(params, uri)
   }
@@ -70,7 +70,7 @@ request.post = verbFunc('post')
 request.put = verbFunc('put')
 request.patch = verbFunc('patch')
 request.del = verbFunc('delete')
-request['delete'] = verbFunc('delete')
+request.delete = verbFunc('delete')
 
 request.jar = function (store) {
   return cookies.jar(store)

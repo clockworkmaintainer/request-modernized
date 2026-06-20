@@ -132,7 +132,7 @@ tape('does not request gzip if user specifies Accepted-Encodings', function (t) 
   var headers = { 'Accept-Encoding': null }
   var options = {
     url: server.url + '/foo',
-    headers: headers,
+    headers,
     gzip: true
   }
   request.get(options, function (err, res, body) {
@@ -145,7 +145,7 @@ tape('does not request gzip if user specifies Accepted-Encodings', function (t) 
 
 tape('does not decode user-requested encoding by default', function (t) {
   var headers = { 'Accept-Encoding': 'gzip' }
-  var options = { url: server.url + '/foo', headers: headers }
+  var options = { url: server.url + '/foo', headers }
   request.get(options, function (err, res, body) {
     t.equal(err, null)
     t.equal(res.headers['content-encoding'], 'gzip')
@@ -158,7 +158,7 @@ tape('supports character encoding with gzip encoding', function (t) {
   var headers = { 'Accept-Encoding': 'gzip' }
   var options = {
     url: server.url + '/foo',
-    headers: headers,
+    headers,
     gzip: true,
     encoding: 'utf8'
   }
@@ -272,14 +272,15 @@ tape('do not try to pipe responses with no body', function (t) {
 
   // skip 105 on Node >= v10
   var statusCodes = process.version.split('.')[0].slice(1) >= 10
-    ? [204, 304] : [105, 204, 304]
+    ? [204, 304]
+    : [105, 204, 304]
 
   ;(function next (index) {
     if (index === statusCodes.length) {
       t.end()
       return
     }
-    options.headers = {code: statusCodes[index]}
+    options.headers = { code: statusCodes[index] }
     request.post(options, function (err, res, body) {
       t.equal(err, null)
       t.equal(res.headers.code, statusCodes[index].toString())

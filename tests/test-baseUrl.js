@@ -1,3 +1,4 @@
+/* eslint-disable n/no-deprecated-api */
 'use strict'
 
 var http = require('http')
@@ -19,7 +20,7 @@ var s = http.createServer(function (req, res) {
 
 function addTest (baseUrl, uri, expected) {
   tape('test baseurl="' + baseUrl + '" uri="' + uri + '"', function (t) {
-    request(uri, { baseUrl: baseUrl }, function (err, resp, body) {
+    request(uri, { baseUrl }, function (err, resp, body) {
       t.equal(err, null)
       t.equal(body, 'ok')
       t.equal(resp.headers['x-path'], expected)

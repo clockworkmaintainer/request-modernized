@@ -107,7 +107,7 @@ tape('piping to a request object with invalid uri', function (t) {
 })
 
 tape('piping to a request object with a json body', function (t) {
-  var obj = {foo: 'bar'}
+  var obj = { foo: 'bar' }
   var json = JSON.stringify(obj)
   s.once('/push-json', server.createPostValidator(json, 'application/json'))
   var mybodydata = new stream.Stream()
@@ -366,14 +366,19 @@ tape('request.pipefilter is called correctly', function (t) {
     res.end('d')
   })
   var validatePipeFilter = new ValidationStream(t, 'd')
+  var pipefilterCalled = false
 
   var r3 = request.get(s.url + '/pipefilter')
   r3.pipe(validatePipeFilter)
   r3.pipefilter = function (res, dest) {
+    pipefilterCalled = true
     t.equal(res, r3.response)
     t.equal(dest, validatePipeFilter)
-    t.end()
   }
+  validatePipeFilter.on('end', function () {
+    t.equal(pipefilterCalled, true)
+    t.end()
+  })
 })
 
 tape('cleanup', function (t) {

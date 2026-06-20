@@ -14,7 +14,7 @@ var tape = require('tape')
 function runTest (name, options) {
   var uri = 'http://www.google.com' + (options.suffix || '')
   var opts = {
-    uri: uri,
+    uri,
     qsParseOptions: options.qsParseOptions,
     qsStringifyOptions: options.qsStringifyOptions
   }

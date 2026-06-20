@@ -10,7 +10,7 @@ var s = server.createServer()
 tape('setup', function (t) {
   s.listen(0, function () {
     s.on('/', function (req, res) {
-      res.writeHead(200, {'content-type': 'application/json'})
+      res.writeHead(200, { 'content-type': 'application/json' })
       res.end(JSON.stringify({
         method: req.method,
         headers: req.headers,
@@ -19,7 +19,7 @@ tape('setup', function (t) {
     })
 
     s.on('/head', function (req, res) {
-      res.writeHead(200, {'x-data': JSON.stringify({method: req.method, headers: req.headers})})
+      res.writeHead(200, { 'x-data': JSON.stringify({ method: req.method, headers: req.headers }) })
       res.end()
     })
 
@@ -29,7 +29,7 @@ tape('setup', function (t) {
         data += d
       })
       req.on('end', function () {
-        res.writeHead(200, {'Content-Type': 'application/json'})
+        res.writeHead(200, { 'Content-Type': 'application/json' })
         res.end(JSON.stringify({
           method: req.method, headers: req.headers, data: JSON.parse(data)
         }))
@@ -130,7 +130,7 @@ tape('post(string, object, function) with body', function (t) {
 
 tape('del(string, function)', function (t) {
   request.defaults({
-    headers: {foo: 'bar'},
+    headers: { foo: 'bar' },
     json: true
   }).del(s.url + '/', function (e, r, b) {
     t.equal(b.method, 'DELETE')
@@ -141,7 +141,7 @@ tape('del(string, function)', function (t) {
 
 tape('delete(string, function)', function (t) {
   request.defaults({
-    headers: {foo: 'bar'},
+    headers: { foo: 'bar' },
     json: true
   }).delete(s.url + '/', function (e, r, b) {
     t.equal(b.method, 'DELETE')
@@ -173,25 +173,25 @@ tape('recursive defaults', function (t) {
     defaultsTwo(options, callback)
   })
 
-  defaultsOne(s.url + '/', {json: true}, function (e, r, b) {
+  defaultsOne(s.url + '/', { json: true }, function (e, r, b) {
     t.equal(b.method, 'GET')
     t.equal(b.headers.foo, 'bar1')
   })
 
-  defaultsTwo(s.url + '/', {json: true}, function (e, r, b) {
+  defaultsTwo(s.url + '/', { json: true }, function (e, r, b) {
     t.equal(b.method, 'GET')
     t.equal(b.headers.foo, 'bar1')
     t.equal(b.headers.baz, 'bar2')
   })
 
   // requester function on recursive defaults
-  defaultsThree(s.url + '/', {json: true}, function (e, r, b) {
+  defaultsThree(s.url + '/', { json: true }, function (e, r, b) {
     t.equal(b.method, 'GET')
     t.equal(b.headers.foo, 'bar3')
     t.equal(b.headers.baz, 'bar2')
   })
 
-  defaultsTwo.get(s.url + '/', {json: true}, function (e, r, b) {
+  defaultsTwo.get(s.url + '/', { json: true }, function (e, r, b) {
     t.equal(b.method, 'GET')
     t.equal(b.headers.foo, 'bar1')
     t.equal(b.headers.baz, 'bar2')
@@ -217,12 +217,12 @@ tape('recursive defaults requester', function (t) {
     defaultsOne(options, callback)
   })
 
-  defaultsOne.get(s.url + '/', {json: true}, function (e, r, b) {
+  defaultsOne.get(s.url + '/', { json: true }, function (e, r, b) {
     t.equal(b.method, 'GET')
     t.equal(b.headers.foo, 'bar1')
   })
 
-  defaultsTwo.get(s.url + '/', {json: true}, function (e, r, b) {
+  defaultsTwo.get(s.url + '/', { json: true }, function (e, r, b) {
     t.equal(b.method, 'GET')
     t.equal(b.headers.foo, 'bar1')
     t.equal(b.headers.baz, 'bar2')
@@ -280,8 +280,8 @@ tape('test only setting undefined properties', function (t) {
     headers: { 'x-foo': 'bar' }
   })({
     uri: s.url + '/set-undefined',
-    json: {foo: 'bar'},
-    headers: {'x-foo': 'baz'}
+    json: { foo: 'bar' },
+    headers: { 'x-foo': 'baz' }
   }, function (e, r, b) {
     t.equal(b.method, 'POST')
     t.equal(b.headers['content-type'], 'application/json')
@@ -306,7 +306,7 @@ tape('invoke defaults', function (t) {
     uri: s.url + '/',
     headers: { foo: 'bar' }
   })
-  d({json: true}, function (e, r, b) {
+  d({ json: true }, function (e, r, b) {
     t.equal(b.method, 'GET')
     t.equal(b.headers.foo, 'bar')
     t.end()
@@ -318,7 +318,7 @@ tape('invoke convenience method from defaults', function (t) {
     uri: s.url + '/',
     headers: { foo: 'bar' }
   })
-  d.get({json: true}, function (e, r, b) {
+  d.get({ json: true }, function (e, r, b) {
     t.equal(b.method, 'GET')
     t.equal(b.headers.foo, 'bar')
     t.end()
@@ -327,7 +327,7 @@ tape('invoke convenience method from defaults', function (t) {
 
 tape('defaults without options', function (t) {
   var d = request.defaults()
-  d.get(s.url + '/', {json: true}, function (e, r, b) {
+  d.get(s.url + '/', { json: true }, function (e, r, b) {
     t.equal(r.statusCode, 200)
     t.end()
   })

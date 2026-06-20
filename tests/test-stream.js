@@ -18,7 +18,7 @@ tape('before', function (t) {
 
 tape('request body stream', function (t) {
   var fpath = path.join(__dirname, 'unicycle.jpg')
-  var input = fs.createReadStream(fpath, {highWaterMark: 1000})
+  var input = fs.createReadStream(fpath, { highWaterMark: 1000 })
   request({
     uri: server.url,
     method: 'POST',
