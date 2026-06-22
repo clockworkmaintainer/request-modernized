@@ -1,5 +1,5 @@
 {
-  "name": "request-modernized",
+  "name": "@clockworkservice/request-modernized",
   "description": "Modernized fork of request: a simplified HTTP request client.",
   "keywords": [
     "http",
@@ -7,14 +7,14 @@
     "util",
     "utility"
   ],
-  "version": "3.0.0",
-  "author": "Mikeal Rogers <mikeal.rogers@gmail.com>",
+  "version": "3.0.1",
+  "author": "clockworkservice",
   "repository": {
     "type": "git",
-    "url": "https://github.com/request-modernized/request-modernized.git"
+    "url": "https://github.com/clockworkmaintainer/request-modernized.git"
   },
   "bugs": {
-    "url": "https://github.com/request-modernized/request-modernized/issues"
+    "url": "https://github.com/clockworkmaintainer/request-modernized/issues"
   },
   "license": "Apache-2.0",
   "engines": {
@@ -66,5 +66,8 @@
   "overrides": {
     "js-yaml": "^4.2.0",
     "uuid": "^11.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

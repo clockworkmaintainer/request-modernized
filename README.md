@@ -1,14 +1,14 @@
 # request-modernized
 
-`request-modernized` is a maintained CommonJS fork of `request` for Node.js 16 and newer. It preserves the callback, stream, cookie jar, redirect, proxy, auth, form, HAR, AWS, OAuth, Hawk, and HTTP Signature APIs used by existing `request` projects while replacing deprecated runtime dependencies.
+`@clockworkservice/request-modernized` is a maintained CommonJS fork of `request` for Node.js 16 and newer. It preserves the callback, stream, cookie jar, redirect, proxy, auth, form, HAR, AWS, OAuth, Hawk, and HTTP Signature APIs used by existing `request` projects while replacing deprecated runtime dependencies.
 
 Most applications migrate by changing the dependency and import name:
 
 ```js
-const request = require('request-modernized')
+const request = require('@clockworkservice/request-modernized')
 ```
 
-This package does not add Promise behavior. Projects using `request-promise` should use a small wrapper around `request-modernized` or a separate compatibility package.
+This package does not add Promise behavior. Projects using `request-promise` should use a small wrapper around `@clockworkservice/request-modernized` or a separate compatibility package.
 
 # Request - Simplified HTTP client
 
@@ -17,7 +17,7 @@ This package does not add Promise behavior. Projects using `request-promise` sho
 Request is designed to be the simplest way possible to make http calls. It supports HTTPS and follows redirects by default.
 
 ```js
-const request = require('request-modernized');
+const request = require('@clockworkservice/request-modernized');
 request('http://www.google.com', function (error, response, body) {
   console.error('error:', error); // Print the error if one occurred
   console.log('statusCode:', response && response.statusCode); // Print the response status code if a response was received
@@ -350,7 +350,7 @@ of stars and forks for the request repository. This requires a
 custom `User-Agent` header as well as https.
 
 ```js
-const request = require('request-modernized');
+const request = require('@clockworkservice/request-modernized');
 
 const options = {
   url: 'https://api.github.com/repos/request/request',
@@ -613,7 +613,7 @@ const fs = require('fs')
     , certFile = path.resolve(__dirname, 'ssl/client.crt')
     , keyFile = path.resolve(__dirname, 'ssl/client.key')
     , caFile = path.resolve(__dirname, 'ssl/ca.cert.pem')
-    , request = require('request-modernized');
+    , request = require('@clockworkservice/request-modernized');
 
 const options = {
     url: 'https://api.some-server.com/',
@@ -636,7 +636,7 @@ const fs = require('fs')
     , path = require('path')
     , certFile = path.resolve(__dirname, 'ssl/client.crt')
     , keyFile = path.resolve(__dirname, 'ssl/client.key')
-    , request = require('request-modernized');
+    , request = require('@clockworkservice/request-modernized');
 
 const options = {
     url: 'https://api.some-server.com/',
@@ -704,12 +704,12 @@ request.get({
 
 ## Support for HAR 1.2
 
-The `options.har` property will override the values: `url`, `method`, `qs`, `headers`, `form`, `formData`, `body`, `json`, as well as construct multipart data and read files from disk when `request.postData.params[].fileName` is present without a matching `value`.
+The `options.har` property will override the values: `url`, `method`, `qs`, `headers`, `form`, `formData`, `body`, `json`, as well as construct multipart data. HAR multipart fields use `request.postData.params[].fileName` as upload metadata only; pass `value` when the request body should include content.
 
 A validation step will check if the HAR Request format matches the latest spec (v1.2) and will skip parsing if not matching.
 
 ```js
-  const request = require('request-modernized')
+  const request = require('@clockworkservice/request-modernized')
   request({
     // will be ignored
     method: 'GET',
@@ -962,7 +962,7 @@ There are at least three ways to debug the operation of `request`:
 1. Launch the node process like `NODE_DEBUG=request node script.js`
    (`lib,request,otherlib` works too).
 
-2. Set `require('request-modernized').debug = true` at any time (this does the same thing
+2. Set `require('@clockworkservice/request-modernized').debug = true` at any time (this does the same thing
    as #1).
 
 3. Use the [request-debug module](https://github.com/request/request-debug) to
@@ -1006,7 +1006,7 @@ request.get('http://10.255.255.1', {timeout: 1500}, function(err) {
 ## Examples:
 
 ```js
-  const request = require('request-modernized')
+  const request = require('@clockworkservice/request-modernized')
     , rand = Math.floor(Math.random()*100000000).toString()
     ;
   request(
@@ -1037,7 +1037,7 @@ while the response object is unmodified and will contain compressed data if
 the server sent a compressed response.
 
 ```js
-  const request = require('request-modernized')
+  const request = require('@clockworkservice/request-modernized')
   request(
     { method: 'GET'
     , uri: 'http://www.google.com'
