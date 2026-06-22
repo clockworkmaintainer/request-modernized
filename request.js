@@ -7,8 +7,6 @@ var url = require('url')
 var util = require('util')
 var stream = require('stream')
 var zlib = require('zlib')
-var perfHooks = require('perf_hooks')
-var performance = perfHooks && perfHooks.performance
 var aws2 = require('./lib/aws-sign2')
 var aws4 = require('aws4')
 var httpSignature = require('http-signature')
@@ -29,9 +27,11 @@ var hawk = require('./lib/hawk')
 var Multipart = require('./lib/multipart').Multipart
 var Redirect = require('./lib/redirect').Redirect
 var Tunnel = require('./lib/tunnel').Tunnel
-var now = performance && performance.now
-  ? performance.now.bind(performance)
-  : function () { return Date.now() }
+
+function now () {
+  var time = process.hrtime()
+  return (time[0] * 1e3) + (time[1] / 1e6)
+}
 
 var safeStringify = helpers.safeStringify
 var isReadStream = helpers.isReadStream
@@ -717,9 +717,9 @@ Request.prototype.start = function () {
   if (self.timing) {
     // All timings will be relative to this request's startTime.  In order to do this,
     // we need to capture the wall-clock start time (via Date), immediately followed
-    // by the high-resolution timer (via now()).  While these two won't be set
+    // by the monotonic timer (via now()).  While these two won't be set
     // at the _exact_ same time, they should be close enough to be able to calculate
-    // high-resolution, monotonically non-decreasing timestamps relative to startTime.
+    // monotonically non-decreasing timestamps relative to startTime.
     var startTime = new Date().getTime()
     var startTimeNow = now()
   }
